@@ -1,6 +1,6 @@
 # makefun-boost-x-20261228
 
-![owner](https://img.shields.io/badge/owner-tanglang1995-blue) ![make.fun](https://img.shields.io/badge/make.fun-Boost%20X%20Dec%2028-purple)
+![owner](https://img.shields.io/badge/owner-tanglang1995-blue) ![make.fun](https://img.shields.io/badge/make.fun-Boost%20X%20Dec%2028-purple) [![live](https://img.shields.io/badge/live-Boost%20X%20on%20make.fun-brightgreen)](https://make.fun/bounty/boost-x-daily-20261227-2000) ![last commit](https://img.shields.io/github/last-commit/tanglang1995/makefun-boost-x-20261228)
 
 ## About
 
