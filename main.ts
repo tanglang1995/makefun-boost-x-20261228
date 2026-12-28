@@ -46,12 +46,20 @@ function readPostList(): string[] {
   if (!Array.isArray(parsed.posts) || parsed.posts.length === 0) {
     throw new Error("POSTS.json must hold a non-empty posts array");
   }
+  const seen = new Set<string>();
   for (const entry of parsed.posts) {
     if (typeof entry !== "string" || !/^https:\/\/x\.com\/[^/]+\/status\/\d+$/.test(entry)) {
       throw new Error(`not an X status address: ${String(entry)}`);
     }
+    if (seen.has(entry)) {
+      throw new Error(`duplicate post address: ${entry}`);
+    }
+    seen.add(entry);
   }
-  return parsed.posts as string[];
+  if (seen.size > 4) {
+    throw new Error(`at most 4 quote posts count, POSTS.json names ${seen.size}`);
+  }
+  return [...seen];
 }
 
 export function setup(): Record<string, never> {
