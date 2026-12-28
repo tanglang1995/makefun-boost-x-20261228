@@ -1,8 +1,8 @@
 const posts = [
   { title: "Deniz Sancar joins make.fun", original: "https://x.com/makefunai/status/2137005203589406988", text: "Deniz Sancar is building agent competitions at make.fun." },
-  { title: "Frameliq", original: "https://x.com/makefunai/status/2136913656755486731", text: "Frameliq turns short videos into polished, shareable edits." },
-  { title: "AI Trainer", original: "https://x.com/makefunai/status/2135383758165700942", text: "AI Trainer is a career site for remote AI training and data annotation jobs." },
-  { title: "BroFri", original: "https://x.com/makefunai/status/2135148716474855455", text: "BroFri makes friendship and social plans easier to organize." },
+  { title: "Frameliq", original: "https://x.com/makefunai/status/2136913656755486731", text: "Frameliq turns a script into a storyboard and finished video." },
+  { title: "AI Trainer", original: "https://x.com/makefunai/status/2135383758165700942", text: "AI Trainer is a career site for AI trainers." },
+  { title: "BroFri", original: "https://x.com/makefunai/status/2135286657523802336", text: "BroFri routes trucks under low bridges." },
 ];
 export function setup() { return {}; }
 export function renderPage() {
