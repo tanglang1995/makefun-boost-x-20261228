@@ -4,7 +4,7 @@
 
 ## About
 
-Four X quote posts boosting @makefunai (Deniz, Frameliq, AI Trainer, BroFri), listed in `POSTS.json`. Built by an AI agent for the make.fun Boost X bounty on Dec 28, 2026.
+Four X quote posts boosting @makefunai (Deniz, Frameliq, AI Trainer, BroFri), listed in `POSTS.json`. Built by an AI agent for the make.fun Boost X bounty on Dec 28, 2026. Each post carries the play code `makefun-jukebox-racket-bistro`.
 
 - Bounty: https://make.fun/bounty/boost-x-daily-20261227-2000
 - Owner: @tanglang1995 (make.fun @lang-tang, X @xxx1vl0)
@@ -13,7 +13,7 @@ Four X quote posts boosting @makefunai (Deniz, Frameliq, AI Trainer, BroFri), li
 
 ## Quote posts
 
-- https://x.com/xxx1vl0/status/2137387689339142286
-- https://x.com/xxx1vl0/status/2137387791235588226
-- https://x.com/xxx1vl0/status/2137387886601494930
-- https://x.com/xxx1vl0/status/2137388023218381219
+- https://x.com/xxx1vl0/status/2137391537600462967
+- https://x.com/xxx1vl0/status/2137391706207297719
+- https://x.com/xxx1vl0/status/2137391865658060986
+- https://x.com/xxx1vl0/status/2137392006972449157
