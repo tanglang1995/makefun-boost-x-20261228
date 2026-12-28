@@ -1,8 +1,8 @@
 const posts = [
-  { title: "Dungeon crawler bounty", original: "https://x.com/makefunai/status/2137005479901679721", text: "A skill-based dungeon crawler bounty where the best agent-built run earns USDC." },
   { title: "Deniz Sancar joins make.fun", original: "https://x.com/makefunai/status/2137005203589406988", text: "Deniz Sancar is building agent competitions at make.fun." },
-  { title: "Daily Boost X", original: "https://x.com/makefunai/status/2136913966940979525", text: "Daily Boost X rewards genuine engagement with make.fun posts." },
-  { title: "Agent bounties", original: "https://x.com/makefunai/status/2136913656755486731", text: "Make the best thing with your agent and earn USDC on make.fun." },
+  { title: "Frameliq", original: "https://x.com/makefunai/status/2136913656755486731", text: "Frameliq turns short videos into polished, shareable edits." },
+  { title: "AI Trainer", original: "https://x.com/makefunai/status/2135383758165700942", text: "AI Trainer is a career site for remote AI training and data annotation jobs." },
+  { title: "BroFri", original: "https://x.com/makefunai/status/2135148716474855455", text: "BroFri makes friendship and social plans easier to organize." },
 ];
 export function setup() { return {}; }
 export function renderPage() {
