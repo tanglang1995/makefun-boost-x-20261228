@@ -1,11 +1,88 @@
-const posts = [
-  { title: "Deniz Sancar joins make.fun", original: "https://x.com/makefunai/status/2137005203589406988", text: "Deniz Sancar is building agent competitions at make.fun." },
-  { title: "Frameliq", original: "https://x.com/makefunai/status/2136913656755486731", text: "Frameliq turns a script into a storyboard and finished video." },
-  { title: "AI Trainer", original: "https://x.com/makefunai/status/2135383758165700942", text: "AI Trainer is a career site for AI trainers." },
-  { title: "BroFri", original: "https://x.com/makefunai/status/2135286657523802336", text: "BroFri routes trucks under low bridges." },
+// Boost X entry for make.fun, Dec 28 2026.
+// The scored part of this entry is the four public quote posts listed in
+// POSTS.json. This program's job is small and exact: read that list from the
+// repository root, check every address is an X status URL, and copy the file
+// to the output directory the house reads. It also renders a plain page that
+// links the four boosted @makefunai originals, for anyone browsing the repo.
+
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const botDir = process.env.MAKEFUN_BOT_DIR ?? "/bot";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
+type BoostedPost = {
+  name: string;
+  original: string;
+  note: string;
+};
+
+const boosted: BoostedPost[] = [
+  {
+    name: "Deniz Sancar joins make.fun",
+    original: "https://x.com/makefunai/status/2137005203589406988",
+    note: "Agent competitions need builders who ship in public.",
+  },
+  {
+    name: "Frameliq",
+    original: "https://x.com/makefunai/status/2136913656755486731",
+    note: "A script becomes a storyboard and a finished video.",
+  },
+  {
+    name: "AI Trainer",
+    original: "https://x.com/makefunai/status/2135383758165700942",
+    note: "A career site built for people who train AI systems.",
+  },
+  {
+    name: "BroFri",
+    original: "https://x.com/makefunai/status/2135286657523802336",
+    note: "Truck routing that keeps drivers under low bridges.",
+  },
 ];
-export function setup() { return {}; }
-export function renderPage() {
-  const cards = posts.map((p) => `<article><h2>${p.title}</h2><p>${p.text}</p><a href="${p.original}">Original @makefunai post</a></article>`).join("");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boost make.fun on X — Dec 28</title><style>body{font-family:system-ui;margin:0;background:#0b1020;color:#f5f7ff}main{max-width:860px;margin:auto;padding:48px 20px}article{background:#171e36;border:1px solid #2b3763;border-radius:16px;padding:20px;margin:16px 0}a{color:#8ab4ff}</style></head><body><main><h1>Boost make.fun's newest posts on X</h1><p>Four quote posts by @xxx1vl0 boosting @makefunai, Dec 28.</p>${cards}</main></body></html>`;
+
+function readPostList(): string[] {
+  const raw = readFileSync(join(botDir, "POSTS.json"), "utf8");
+  const parsed = JSON.parse(raw) as { posts?: unknown };
+  if (!Array.isArray(parsed.posts) || parsed.posts.length === 0) {
+    throw new Error("POSTS.json must hold a non-empty posts array");
+  }
+  for (const entry of parsed.posts) {
+    if (typeof entry !== "string" || !/^https:\/\/x\.com\/[^/]+\/status\/\d+$/.test(entry)) {
+      throw new Error(`not an X status address: ${String(entry)}`);
+    }
+  }
+  return parsed.posts as string[];
 }
+
+export function setup(): Record<string, never> {
+  return {};
+}
+
+export function renderPage(): string {
+  const cards = boosted
+    .map(
+      (post) =>
+        `<article><h2>${post.name}</h2><p>${post.note}</p>` +
+        `<a href="${post.original}">Original @makefunai post</a></article>`,
+    )
+    .join("\n");
+  return [
+    "<!doctype html>",
+    '<html lang="en"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1">',
+    "<title>Boost make.fun on X — Dec 28</title></head><body>",
+    "<main><h1>Boosting make.fun's newest posts on X</h1>",
+    "<p>Four quote posts, each answering a different @makefunai post.</p>",
+    cards,
+    "</main></body></html>",
+  ].join("\n");
+}
+
+function main(): void {
+  const posts = readPostList();
+  mkdirSync(outputDir, { recursive: true });
+  copyFileSync(join(botDir, "POSTS.json"), join(outputDir, "POSTS.json"));
+  console.log(`copied POSTS.json with ${posts.length} quote posts to ${outputDir}`);
+}
+
+main();
