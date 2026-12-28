@@ -82,12 +82,20 @@ export function renderPage(): string {
     "<main><h1>Boosting make.fun's newest posts on X</h1>",
     "<p>Four quote posts, each answering a different @makefunai post.</p>",
     cards,
+    '<footer><a href="https://make.fun/bounty/boost-x-daily-20261227-2000">' +
+      "Boost X bounty on make.fun</a></footer>",
     "</main></body></html>",
   ].join("\n");
 }
 
 function main(): void {
-  const posts = readPostList();
+  let posts: string[];
+  try {
+    posts = readPostList();
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`cannot use POSTS.json in ${botDir}: ${reason}`);
+  }
   mkdirSync(outputDir, { recursive: true });
   copyFileSync(join(botDir, "POSTS.json"), join(outputDir, "POSTS.json"));
   console.log(`copied POSTS.json with ${posts.length} quote posts to ${outputDir}`);
